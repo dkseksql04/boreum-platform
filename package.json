@@ -1,0 +1,15 @@
+{
+  "name": "boreum-platform",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -n \"frontend,backend\" -c \"cyan,green\" \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && uvicorn main:app --reload --port 8000",
+    "setup:frontend": "cd frontend && npm install",
+    "setup:backend": "cd backend && pip install -r requirements.txt",
+    "setup": "npm run setup:frontend && npm run setup:backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
